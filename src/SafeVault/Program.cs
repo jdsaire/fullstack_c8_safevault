@@ -52,9 +52,11 @@ app.Use(async (context, next) =>
 });
 
 var repoRootPath = Path.GetFullPath(Path.Combine(app.Environment.ContentRootPath, "../.."));
-if (Directory.Exists(repoRootPath))
+var siteRootPath = Path.Combine(repoRootPath, "site");
+var staticRootPath = Directory.Exists(siteRootPath) ? siteRootPath : repoRootPath;
+if (Directory.Exists(staticRootPath))
 {
-    var fileProvider = new PhysicalFileProvider(repoRootPath);
+    var fileProvider = new PhysicalFileProvider(staticRootPath);
     app.UseDefaultFiles(new DefaultFilesOptions { FileProvider = fileProvider });
     app.UseStaticFiles(new StaticFileOptions { FileProvider = fileProvider });
 }
@@ -67,10 +69,10 @@ else
 // Serve index.html or webform.html at root
 app.MapGet("/", async context =>
 {
-    var htmlPath = Path.Combine(repoRootPath, "index.html");
+    var htmlPath = Path.Combine(staticRootPath, "index.html");
     if (!File.Exists(htmlPath))
     {
-        htmlPath = Path.Combine(repoRootPath, "webform.html");
+        htmlPath = Path.Combine(staticRootPath, "webform.html");
     }
     if (!File.Exists(htmlPath))
     {
@@ -122,7 +124,7 @@ app.MapPost("/submit", async (UserSubmission submission, InputValidator validato
         return Results.Ok(new
         {
             success = true,
-            message = "User registered successfully with validated input and parameterized query.",
+            message = "User registered successfully with verified input and parameterized query.",
             userId = userId,
             username = validationResult.SanitizedUsername,
             email = validationResult.SanitizedEmail

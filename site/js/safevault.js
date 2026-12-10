@@ -1,7 +1,7 @@
 /**
  * SafeVault Client-Side Security, Authentication, RBAC & Telemetry Engine
  * Implements dual-mode SQLite simulation, input validation, parameterized query inspection,
- * salted BCrypt password hashing inspection, role-based access control (RBAC), and 18-test NUnit runner.
+ * salted BCrypt password hashing inspection, role-based access control (RBAC), and 28-test NUnit runner.
  */
 
 (function (window) {
@@ -550,7 +550,7 @@ await cmd.ExecuteNonQueryAsync();`;
 `// RBAC Authorization Gate: ${routePath}
 // Required Role(s): [${policy.allowedRoles.join(', ')}]
 // Token Verification: FAILED (${tokenCheck.reason})
-// Outcome: HTTP 401 Unauthorized — Request blocked before controller execution.`;
+// Outcome: HTTP 401 Unauthorized: Request blocked before controller execution.`;
             recordTelemetry('Cycle 6 RBAC Gate', 'AuthorizationService.AuthorizeByToken()', log, '401 Unauthorized', latency);
             return {
                 isAuthorized: false,
@@ -571,7 +571,7 @@ await cmd.ExecuteNonQueryAsync();`;
 // Authenticated Principal: "${tokenCheck.username}" | Actual Role: "${tokenCheck.role}"
 // Required Role Policy: [${policy.allowedRoles.join(', ')}]
 // AuthorizationService.AuthorizeByRole("${tokenCheck.username}", "${tokenCheck.role}", "${routePath}") => FALSE
-// Outcome: HTTP 403 Forbidden — Insufficient role privileges.`;
+// Outcome: HTTP 403 Forbidden: Insufficient role privileges.`;
             recordTelemetry('Cycle 6 RBAC Gate', 'AuthorizationService.AuthorizeByRole()', log, '403 Forbidden', latency);
             return {
                 isAuthorized: false,
@@ -590,7 +590,7 @@ await cmd.ExecuteNonQueryAsync();`;
 // Authenticated Principal: "${tokenCheck.username}" | Actual Role: "${tokenCheck.role}"
 // Required Role Policy: [${policy.allowedRoles.join(', ')}]
 // AuthorizationService.AuthorizeByRole("${tokenCheck.username}", "${tokenCheck.role}", "${routePath}") => TRUE
-// Outcome: HTTP 200 OK — Protected resource unlocked.`;
+// Outcome: HTTP 200 OK: Protected resource unlocked.`;
         recordTelemetry('Cycle 6 RBAC Gate', 'AuthorizationService.AuthorizeByRole()', log, '200 OK (Granted)', latency);
 
         return {
@@ -701,9 +701,9 @@ await cmd.ExecuteNonQueryAsync();`;
         const statusEl = document.getElementById('telemetryStatus');
         const codeEl = document.getElementById('telemetryCode');
 
-        if (timeEl) timeEl.textContent = '—';
-        if (targetEl) targetEl.textContent = '—';
-        if (latencyEl) latencyEl.textContent = '—';
+        if (timeEl) timeEl.textContent = '--';
+        if (targetEl) targetEl.textContent = '--';
+        if (latencyEl) latencyEl.textContent = '--';
         if (statusEl) {
             statusEl.textContent = 'Idle';
             statusEl.className = 'telemetry-status';
@@ -858,7 +858,7 @@ command.Parameters.Add(new SqliteParameter("@Email", SqliteType.Text) {
 });
 
 int rowsAffected = command.ExecuteNonQuery();
-// Result: 1 row safely inserted into table 'Users'.
+// Result: 1 row inserted via parameterized command into table 'Users'.
 // Target Table Count: ${users.length} total records`;
 
         recordTelemetry('Cycle 1 Intake', 'UserRepository.CreateUserAsync()', generatedCode, 'Success', latency);
@@ -1009,7 +1009,7 @@ command.Parameters.Add(new SqliteParameter("@SearchPattern", SqliteType.Text) {
     Value = "${boundParameter}"
 });
 
-// Execution Result: ${matches.length} row(s) matched safely.
+// Execution Result: ${matches.length} row(s) matched.
 // SQLi operators and unescaped '%' / '_' wildcards neutralized as literal characters.`;
 
         recordTelemetry('Cycle 7 Parameterized Search', 'UserRepository.SearchUsersAsync()', codeLog, `Matched ${matches.length} Row(s)`, latency);
@@ -1043,7 +1043,7 @@ command.Parameters.Add(new SqliteParameter("@SearchPattern", SqliteType.Text) {
                 category: 'SQL Schema, DDL & Search Parameterization',
                 targetSurface: 'src/SafeVault/Data/UserRepository.cs, src/SafeVault/Program.cs',
                 vulnerabilityDescription: 'UserRepository.InitializeSchema() omitted UNIQUE on Username in SQLite DDL (allowing duplicate intake on POST /submit), EnsureColumnExists() interpolated column definitions without an explicit static allowlist, GET /api/users/{username} lacked input validation prior to querying, and parameterized wildcard-safe user search was absent.',
-                remediationApplied: 'Enforced UNIQUE on Users(Username) and 409 Conflict duplicate checks on POST /submit, enforced AllowedSchemaColumns static allowlist in EnsureColumnExists(), validated GET /api/users/{username} parameters, and implemented SearchUsersAsync() using SqliteParameter with LIKE @SearchPattern ESCAPE \'\\\' and wildcard escaping.',
+                remediationApplied: 'Enforced UNIQUE on Users(Username) and 409 Conflict duplicate checks on POST /submit, enforced AllowedSchemaColumns static allowlist in EnsureColumnExists(), verified GET /api/users/{username} parameters, and implemented SearchUsersAsync() using SqliteParameter with LIKE @SearchPattern ESCAPE \'\\\' and wildcard escaping.',
                 verificationTest: 'TestParameterizedSearch_BlocksSqlInjectionAndEscapesWildcards, TestUniqueUsernameConstraint_PreventsDuplicateIntakeAndRegistration, TestSchemaMigration_RejectsUnwhitelistedColumnIdentifier'
             },
             {
@@ -1140,7 +1140,7 @@ command.Parameters.Add(new SqliteParameter("@SearchPattern", SqliteType.Text) {
                 provenanceBadge: 'Identified in Codebase [M]',
                 rawPayload: raw,
                 vulnerablePattern: `// BEFORE [V3 - Unchecked Pipe Delimiter in Token Payload]:\nvar payload = $"{userId}|${raw}|User|{exp}";\n// Split('|') reads injected "|Admin|" as the user's role claim!`,
-                remediatedPattern: `// AFTER [V3 - Claim Delimiter & Control Character Guard]:\nif (username.Contains('|') || ContainsControlChars(username))\n    throw new ArgumentException("Username cannot contain token delimiter characters.");\n// Result: ${blocked ? 'ArgumentException thrown before HMAC signing' : 'Token issued safely'}`,
+                remediatedPattern: `// AFTER [V3 - Claim Delimiter & Control Character Guard]:\nif (username.Contains('|') || ContainsControlChars(username))\n    throw new ArgumentException("Username cannot contain token delimiter characters.");\n// Result: ${blocked ? 'ArgumentException thrown before HMAC signing' : 'Token issued cleanly'}`,
                 isAttackBlocked: blocked,
                 sanitizedOrBoundOutput: blocked ? 'TOKEN_ISSUANCE_ABORTED' : raw,
                 defenseVerdict: detail
@@ -1464,7 +1464,7 @@ command.Parameters.Add(new SqliteParameter("@SearchPattern", SqliteType.Text) {
                     const nullVal = validateUser('admin_vault\0', 'admin@safevault.local');
                     const longVal = validateUser('a'.repeat(55), 'admin@safevault.local');
                     if (nullVal.isValid || longVal.isValid) throw new Error('Null byte or oversized username accepted');
-                    return 'Null-byte and 55-char boundary payloads rejected safely';
+                    return 'Null-byte and 55-char boundary payloads rejected cleanly';
                 }
             },
             {
@@ -1521,7 +1521,7 @@ command.Parameters.Add(new SqliteParameter("@SearchPattern", SqliteType.Text) {
 
         const summaryLog = 
 `NUnit Adapter 4.5.0.0: Test execution complete
-Running all tests in SafeVault/Tests/bin/Release/net8.0/Tests.dll
+Running all tests in SafeVault/tests/bin/Release/net8.0/Tests.dll
 Fixtures: TestInputValidation (8) + TestAuthAndRbac (10) + TestVulnerabilityRemediation (10)
 ${results.map(r => `  ${r.passed ? 'Passed' : 'Failed'} ${r.name} [${r.duration} ms]`).join('\n')}
 

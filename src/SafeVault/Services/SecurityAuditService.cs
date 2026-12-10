@@ -38,7 +38,7 @@ public class SecurityAuditService
                 Category: "SQL Schema, DDL & Search Parameterization",
                 TargetSurface: "src/SafeVault/Data/UserRepository.cs, src/SafeVault/Program.cs",
                 VulnerabilityDescription: "UserRepository.InitializeSchema() omitted UNIQUE on Username in SQLite DDL (allowing duplicate intake on POST /submit), EnsureColumnExists() interpolated column definitions without an explicit static allowlist, GET /api/users/{username} lacked input validation prior to querying, and parameterized wildcard-safe user search was absent.",
-                RemediationApplied: "Enforced UNIQUE on Users(Username) and 409 Conflict duplicate checks on POST /submit, enforced AllowedSchemaColumns static allowlist in EnsureColumnExists(), validated GET /api/users/{username} parameters, and implemented SearchUsersAsync() using SqliteParameter with LIKE @SearchPattern ESCAPE '\\' and wildcard escaping.",
+                RemediationApplied: "Enforced UNIQUE on Users(Username) and 409 Conflict duplicate checks on POST /submit, enforced AllowedSchemaColumns static allowlist in EnsureColumnExists(), verified GET /api/users/{username} parameters, and implemented SearchUsersAsync() using SqliteParameter with LIKE @SearchPattern ESCAPE '\\' and wildcard escaping.",
                 VerificationTest: "TestParameterizedSearch_BlocksSqlInjectionAndEscapesWildcards, TestUniqueUsernameConstraint_PreventsDuplicateIntakeAndRegistration, TestSchemaMigration_RejectsUnwhitelistedColumnIdentifier"
             ),
             new VulnerabilityFinding(
