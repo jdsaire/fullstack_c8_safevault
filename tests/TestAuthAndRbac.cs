@@ -1,4 +1,4 @@
-// Tests/TestAuthAndRbac.cs
+// tests/TestAuthAndRbac.cs
 using NUnit.Framework;
 using SafeVault.Data;
 using SafeVault.Models;

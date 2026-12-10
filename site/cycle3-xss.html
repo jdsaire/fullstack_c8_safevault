@@ -3,7 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SafeVault · Cycle 3: XSS Neutralization</title>
+    <meta name="description" content="Simulated ASP.NET Core 8.0 and SQLite security demo covering input validation, parameterized queries, BCrypt auth, RBAC, and 28 NUnit tests.">
+    <meta name="robots" content="noindex">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cycle 3: XSS · SafeVault | JD·SAIRE AI LAB">
+    <meta property="og:description" content="Simulated ASP.NET Core 8.0 and SQLite security demo covering input validation, parameterized queries, BCrypt auth, RBAC, and 28 NUnit tests.">
+    <meta property="og:url" content="https://jdsaire.github.io/fullstack_c8_safevault/cycle3-xss.html">
+    <link rel="canonical" href="https://jdsaire.github.io/fullstack_c8_safevault/cycle3-xss.html">
+    <link rel="icon" type="image/svg+xml" href="ai-lab-favicon.svg">
+    <title>Cycle 3: XSS · SafeVault | JD·SAIRE AI LAB</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -15,7 +23,7 @@
             <a href="index.html" class="nav-brand" aria-label="SafeVault Home">
                 <span class="brand-icon" aria-hidden="true">🛡️</span>
                 <span class="brand-title">SafeVault</span>
-                <span class="brand-badge">Activities 1–3 Complete</span>
+                <span class="brand-badge">SIMULATED DATA · 28/28 NUnit</span>
             </a>
             <nav class="nav-links" aria-label="Primary Navigation">
                 <a href="index.html" class="nav-link">Overview</a>
@@ -186,9 +194,9 @@
                 </div>
                 <div class="telemetry-body" id="telemetryBody">
                     <div class="telemetry-meta">
-                        <span>Status: <strong id="telemetryTarget">—</strong></span>
-                        <span>Timestamp: <strong id="telemetryTime">—</strong></span>
-                        <span>Latency: <strong id="telemetryLatency">—</strong></span>
+                        <span>Status: <strong id="telemetryTarget">--</strong></span>
+                        <span>Timestamp: <strong id="telemetryTime">--</strong></span>
+                        <span>Latency: <strong id="telemetryLatency">--</strong></span>
                     </div>
                     <div class="telemetry-code-wrapper">
                         <pre><code id="telemetryCode">// Awaiting form submission...</code></pre>
@@ -203,11 +211,20 @@
     <footer class="footer" role="contentinfo">
         <div class="footer-container">
             <div>
-                SafeVault Capstone · Course 8: Security and Authentication · Sole Author: <a href="https://github.com/jdsaire" target="_blank" rel="noopener noreferrer">Juan Diego S. (jdsaire)</a>
+                SafeVault Security Demo · Course 8 Capstone · Author: <a href="https://github.com/jdsaire" target="_blank" rel="noopener noreferrer">Juan Diego Saire</a>
             </div>
             <div>
-                Built with zero AI attribution · WCAG 2.1 AAA Accessible · Cycle 3: XSS Mitigation
+                Simulated Client Fallback · WCAG 2.1 AAA Accessible · 28/28 NUnit Verified
             </div>
+        </div>
+        <div class="lab-colophon" aria-label="Lab attribution">
+            <span>JD·SAIRE AI LAB</span>
+            <span aria-hidden="true">·</span>
+            <span class="lab-colophon__version">v1.0.0</span>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/jdsaire/fullstack_c8_safevault" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://jdsaire.com" target="_blank" rel="noopener noreferrer">jdsaire.com</a>
         </div>
     </footer>
 
@@ -238,7 +255,7 @@
                 'Output: "' + res.encodedUsername + '"\n' +
                 'Entities: < -> &lt; | > -> &gt; | " -> &quot; | \' -> &#39;';
 
-            // Safely set textContent to show glyphs without executing
+            // Set textContent to show glyphs without executing
             document.getElementById('inspectDomRender').textContent =
                 'Rendered View (Safe text glyphs, zero JavaScript execution): ' + (res.encodedUsername || '(empty string after stripping)');
             document.getElementById('xssStatus').textContent = 'XSS Neutralized';

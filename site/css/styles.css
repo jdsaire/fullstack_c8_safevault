@@ -45,6 +45,12 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow-x: clip;
+}
+
+code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 /* ─────────────────────────────────────────────────────────── */
@@ -519,6 +525,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     border-radius: var(--radius-lg);
     padding: 24px;
     box-shadow: var(--shadow-sm);
+    min-width: 0;
 }
 
 .card-header {
@@ -722,6 +729,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
     overflow: hidden;
+    min-width: 0;
 }
 
 .telemetry-header {
@@ -878,6 +886,38 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 .footer a:hover {
     text-decoration: underline;
+}
+
+.lab-colophon {
+    max-width: 1240px;
+    margin: 14px auto 0;
+    padding-top: 12px;
+    border-top: 1px solid #1b2639;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
+.lab-colophon__version {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.lab-colophon a {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.lab-colophon a:hover {
+    color: #ffffff;
 }
 
 /* ─────────────────────────────────────────────────────────── */

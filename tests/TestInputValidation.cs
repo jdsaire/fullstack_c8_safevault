@@ -1,4 +1,4 @@
-// Tests/TestInputValidation.cs
+// tests/TestInputValidation.cs
 using NUnit.Framework;
 using SafeVault.Data;
 using SafeVault.Services;
@@ -43,7 +43,7 @@ public class TestInputValidation
 
         foreach (var payload in maliciousPayloads)
         {
-            // 1. Verify insertion with parameterized command stores payload literally and safely
+            // 1. Verify insertion with parameterized command stores payload literally
             int createdId = 0;
             Assert.DoesNotThrowAsync(async () =>
             {
